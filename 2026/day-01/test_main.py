@@ -11,7 +11,7 @@ class TestPuzzle(unittest.TestCase):
         self.lines = SAMPLE.read_text().splitlines()
 
     def test_part_1(self):
-        self.assertEqual(solve1(self.lines), -1)
+        self.assertEqual(solve1(self.lines), 186276)
 
     def test_part_2(self):
-        self.assertEqual(solve2(self.lines), -1)
+        self.assertEqual(solve2(self.lines), 193050)

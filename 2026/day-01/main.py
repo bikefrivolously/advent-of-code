@@ -2,12 +2,25 @@ from pathlib import Path
 from time import perf_counter
 
 
+def count_and_sort(lines):
+    from collections import defaultdict
+
+    counts = defaultdict(int)
+    for line in lines:
+        i = int(line)
+        counts[i] += 1
+    ranked = sorted(counts, key=counts.get, reverse=True)
+    return ranked
+
+
 def solve1(lines):
-    return -1
+    ranked = count_and_sort(lines)
+    return ranked[0] * ranked[1] * ranked[2]
 
 
 def solve2(lines):
-    return -1
+    ranked = count_and_sort(lines)
+    return ranked[-1] * ranked[-2] * ranked[-3]
 
 
 if __name__ == "__main__":
