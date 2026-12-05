@@ -20,7 +20,7 @@ mkdir -p $DAY_FOLDER
 cp template/{main.py,test_main.py} "$DAY_FOLDER/"
 touch "$DAY_FOLDER/input.txt" "$DAY_FOLDER/test_input.txt"
 
-git add main.py test_main.py test_input.txt
+git add "$DAY_FOLDER"
 git commit -m "bootstrap $YEAR/$DAY_FOLDER"
 
 echo "Bootstrapped $DAY_FOLDER"
