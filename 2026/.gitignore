@@ -1,0 +1,7 @@
+# env file
+.env
+
+input.txt
+input_*.txt
+
+__pycache__/
