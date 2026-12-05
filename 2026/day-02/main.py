@@ -2,8 +2,24 @@ from pathlib import Path
 from time import perf_counter
 
 
+def waypoints():
+    while True:
+        yield from "roygbv"
+
+
 def solve1(lines):
-    return -1
+    program = lines[0]
+    distance = 0
+    waypoint = waypoints()
+    next(waypoint)  # skip the first 'r'
+    for instruction in program:
+        while True:
+            next_waypoint = next(waypoint)
+            print(instruction, next_waypoint)
+            distance += 1
+            if next_waypoint == instruction:
+                break
+    return distance
 
 
 def solve2(lines):
