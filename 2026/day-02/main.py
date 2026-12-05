@@ -7,6 +7,13 @@ def waypoints():
         yield from "roygbv"
 
 
+def best_waypoints(start="r"):
+    order = "vbgyor"
+    while order[0] != start:
+        order = order[1:] + order[0]
+    yield from order
+
+
 def solve1(lines):
     program = lines[0]
     distance = 0
@@ -15,7 +22,6 @@ def solve1(lines):
     for instruction in program:
         while True:
             next_waypoint = next(waypoint)
-            print(instruction, next_waypoint)
             distance += 1
             if next_waypoint == instruction:
                 break
@@ -23,7 +29,27 @@ def solve1(lines):
 
 
 def solve2(lines):
-    return -1
+    from collections import Counter
+
+    program = lines[0]
+    distance = 0
+    waypoint = waypoints()
+    current_waypoint = next(waypoint)
+    # program order doesn't matter. Just use each instruction when its optimal
+    # count how many of each instruction we have
+    instructions = Counter(program)
+    while instructions.total() > 0:
+        jump = 6
+        for next_best in best_waypoints(start=current_waypoint):
+            if instructions[next_best] == 0:
+                jump -= 1
+                continue
+            instructions[next_best] -= 1
+            distance += jump
+            for _ in range(jump):
+                current_waypoint = next(waypoint)
+            break
+    return distance
 
 
 if __name__ == "__main__":
