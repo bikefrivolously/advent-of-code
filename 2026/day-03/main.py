@@ -21,7 +21,28 @@ def solve1(lines):
 
 
 def solve2(lines):
-    return -1
+    tree_count = 0
+    trees = set()
+    for x, row in enumerate(lines):
+        for y, col in enumerate(row):
+            if col == '#':
+                trees.add((x*2,y*2)) # double coords so midpoint is never between grid positions
+    for t1, t2 in combinations(trees, 2):
+        # t1 and t2 are x,y coords of trees which may be the opposite corners of a square.
+        x1,y1 = t1
+        x2, y2 = t2
+        m = (x1+x2)//2
+        n = (y1+y2)//2
+        dx = m-x1
+        dy = n-y1
+        # rotate dx,dy by 90deg
+        dy, dx = -dx, dy
+        x3, y3 = m+dx, n+dy
+        x4, y4 = m-dx, n-dy
+        if (x3, y3) in trees and (x4,y4) in trees:
+            tree_count += 1
+
+    return tree_count//2
 
 
 if __name__ == "__main__":
