@@ -1,7 +1,8 @@
 import unittest
 from pathlib import Path
 
-from main import solve1, solve2
+from main import solve1, solve2, solve1_barcode
+
 
 SAMPLE = Path(__file__).with_name("test_input.txt")
 
@@ -11,7 +12,9 @@ class TestPuzzle(unittest.TestCase):
         self.lines = SAMPLE.read_text().splitlines()
 
     def test_part_1(self):
-        self.assertEqual(solve1(self.lines), -1)
+        answers = [3, 2, 5, 4, 1, 1]
+        for barcode, answer in zip(self.lines, answers, strict=True):
+            self.assertEqual(solve1_barcode(barcode), answer)
 
     def test_part_2(self):
         self.assertEqual(solve2(self.lines), -1)
