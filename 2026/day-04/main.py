@@ -44,7 +44,7 @@ def solve1(lines):
 
 
 def solve2(lines):
-    return -1
+    return solve1_barcode("".join(lines))
 
 
 if __name__ == "__main__":
